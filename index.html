@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Pregunta Especial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9bc9, #7a8cff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+        }
+        
+        h1 {
+            color: #e91e63;
+            margin-bottom: 30px;
+            font-size: 32px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #si {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+            position: relative;
+            z-index: 5;
+        }
+        
+        #si:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        #no {
+            background: linear-gradient(to right, #f44336, #c62828);
+            color: white;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+        
+        .message {
+            margin-top: 25px;
+            color: #e91e63;
+            font-weight: bold;
+            font-size: 22px;
+            height: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .message.show {
+            opacity: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #e91e63;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-80vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .romantic-text {
+            color: #673ab7;
+            font-style: italic;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: #666;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            button {
+                padding: 12px 25px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="container">
+        <h1>¿Puedo ser tu novio?</h1>
+        
+        <p class="romantic-text">Mi corazón late más fuerte cuando estoy cerca de ti...</p>
+        
+        <div class="buttons">
+            <button id="si">SÍ</button>
+            <button id="no">NO</button>
+        </div>
+        
+        <div class="message" id="message">¡Sabía que dirías que sí! 💖</div>
+        
+        <div class="footer">© Powered By Banxter Dev</div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💓', '💘', '💞'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                
+                // Posición horizontal aleatoria
+                const leftPos = Math.random() * 100;
+                heart.style.left = `${leftPos}vw`;
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 20 + 20;
+                heart.style.fontSize = `${size}px`;
+                
+                // Duración de animación aleatoria
+                const duration = Math.random() * 6 + 4;
+                heart.style.animation = `float ${duration}s linear forwards`;
+                
+                heartsContainer.appendChild(heart);
+                
+                // Eliminar el corazón después de que termine la animación
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+        }
+        
+        // Crear corazones inicialmente y luego cada 3 segundos
+        createHearts();
+        setInterval(createHearts, 3000);
+        
+        // Manejar los botones
+        const siBtn = document.getElementById('si');
+        const noBtn = document.getElementById('no');
+        const message = document.getElementById('message');
+        
+        // Función para el botón SÍ
+        siBtn.addEventListener('click', () => {
+            message.classList.add('show');
+            
+            // Crear muchos corazones como celebración
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createHearts();
+                }, i * 100);
+            }
+            
+            // Cambiar el texto del botón SÍ
+            siBtn.textContent = "¡GRACIAS!";
+            siBtn.style.background = "linear-gradient(to right, #FF4081, #E91E63)";
+            
+            // Deshabilitar ambos botones después de la elección
+            siBtn.disabled = true;
+            noBtn.disabled = true;
+        });
+        
+        // Función para el botón NO (difícil de hacer clic)
+        noBtn.addEventListener('mouseover', () => {
+            // Mover el botón a una posición aleatoria
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+        
+        noBtn.addEventListener('click', () => {
+            // Mover el botón aún más lejos si se logra hacer clic
+            const randomX = Math.random() * 300 - 150;
+            const randomY = Math.random() * 300 - 150;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            // Mostrar mensaje temporal
+            const originalMessage = message.textContent;
+            message.textContent = "¡Esa no es una opción! 😊";
+            message.classList.add('show');
+            
+            setTimeout(() => {
+                message.textContent = originalMessage;
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
